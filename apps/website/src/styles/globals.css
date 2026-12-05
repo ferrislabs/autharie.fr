@@ -3,34 +3,39 @@
 @source "../../../../packages/ui/src";
 
 /*
- * Autharie brand tokens.
+ * Autharie brand tokens, from the identity kit (tokens.css, December 2026).
  *
- * The accent is the one the console already uses, so the marketing site and
- * the product people land in do not look like two different companies.
+ * Violet carries the brand, ink and white balance it. Coral is rare: one
+ * detail per page at most. Azure is for links and charts.
  *
  * One theme only. The shared stylesheet still ships a `.dark` block, and
  * nothing here ever puts that class on the document, so it stays inert.
  */
 @theme {
-  --color-primary: oklch(0.52 0.19 285);
-  --color-primary-soft: oklch(0.78 0.13 285);
-  --color-primary-foreground: oklch(0.99 0 0);
-  --color-background: oklch(0.994 0.002 285);
-  --color-foreground: oklch(0.17 0.012 285);
-  --color-muted-foreground: oklch(0.52 0.014 285);
-  --color-border: oklch(0.905 0.005 285);
-  --color-card: oklch(1 0 0);
+  --color-primary: #5b3ce6;
+  --color-primary-strong: #4a2fc4;
+  --color-primary-soft: #d9d2ff;
+  --color-primary-foreground: #ffffff;
+  --color-background: #ffffff;
+  --color-foreground: #1a1446;
+  --color-muted-foreground: #5b577a;
+  --color-border: #e4e0f5;
+  --color-card: #ffffff;
 
-  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-azure: #2f5be8;
+  --color-coral: #ff7a59;
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Metadata inside product mock-ups only: tags, column labels, timestamps. */
   --text-micro: 0.6875rem;
   --text-micro--line-height: 1rem;
 
-  --color-ink: oklch(0.17 0.012 285);
-  --color-surface: oklch(0.975 0.004 285);
-  --color-deep: oklch(0.19 0.024 285);
+  --color-ink: #1a1446;
+  --color-surface: #f7f6fc;
+  --color-violet-wash: #f1eeff;
+  --color-deep: #1a1446;
 }
 
 @layer base {
@@ -52,6 +57,10 @@
     outline-color: var(--color-primary-soft);
   }
 
+  .on-brand :focus-visible {
+    outline-color: #ffffff;
+  }
+
   /* Programmatic focus targets (skip link destination, result headings). */
   [tabindex='-1']:focus {
     outline: none;
@@ -65,14 +74,17 @@
 
   body {
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01' on, 'cv05' on;
   }
 
   h1,
   h2,
   h3 {
-    letter-spacing: -0.028em;
-    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-weight: 700;
   }
 }
 
@@ -84,21 +96,21 @@
  */
 @utility shadow-resting {
   box-shadow:
-    0 1px 2px oklch(0.17 0.012 285 / 0.04),
-    0 2px 6px -2px oklch(0.17 0.012 285 / 0.06);
+    0 1px 2px rgb(26 20 70 / 0.04),
+    0 2px 6px -2px rgb(26 20 70 / 0.06);
 }
 
 @utility shadow-raised {
   box-shadow:
-    0 2px 4px -1px oklch(0.17 0.012 285 / 0.06),
-    0 10px 24px -8px oklch(0.52 0.19 285 / 0.18);
+    0 2px 4px -1px rgb(26 20 70 / 0.06),
+    0 10px 24px -8px rgb(91 60 230 / 0.18);
 }
 
 @utility shadow-lift {
   box-shadow:
-    0 2px 6px -2px oklch(0.17 0.012 285 / 0.08),
-    0 24px 48px -16px oklch(0.52 0.19 285 / 0.28),
-    0 48px 96px -32px oklch(0.17 0.012 285 / 0.18);
+    0 2px 6px -2px rgb(26 20 70 / 0.08),
+    0 24px 48px -16px rgb(91 60 230 / 0.28),
+    0 48px 96px -32px rgb(26 20 70 / 0.18);
 }
 
 /*
@@ -123,13 +135,25 @@
   }
 }
 
-/* A hairline grid, drawn rather than blurred. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+/*
+ * The brand pattern from the identity kit: the sea lion's eyes (dots) and
+ * whiskers (pairs of dashes), repeated. Never behind long text.
+ *
+ * `bg-motif`: the light cut, lilac on white, fading out from the top of a page.
+ * `bg-motif-violet`: the kit's own colours, violet on violet, for brand bands.
+ */
+.bg-motif {
+  background-image: url(/brand/pattern-light.svg);
   background-size: 72px 72px;
+  background-position: center top;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+}
+
+.bg-motif-violet {
+  background-color: var(--color-primary);
+  background-image: url(/brand/pattern-violet.svg);
+  background-size: 72px 72px;
+  background-position: center;
 }
 
 

@@ -1,25 +1,56 @@
 /**
- * The Autharie mark: a sea lion's head, pixel art on a 24 x 24 grid.
+ * The Autharie mark: the sea lion from the brand kit, on a 256 x 256 grid.
  *
- * Four layers, each drawn in its own colour so the mark can be recoloured for a
- * light or a dark background. Keep `shape-rendering="crispEdges"` wherever it is
- * drawn, or the pixels blur.
+ * Source: the identity kit (logos/color/symbol-color.svg and logos/symbol-small.svg).
+ * Circles and pill shapes are written as paths so every renderer (Astro, React,
+ * satori) draws them the same way. packages/thumbnail/src/logo.ts holds a copy:
+ * change both together.
  */
-export const logoPaths = {
-  body: 'M8 2h8v1h-8zM6 3h12v1h-12zM4 4h16v1h-16zM3 5h18v1h-18zM3 6h2v1h-2zM7 6h10v1h-10zM19 6h2v1h-2zM2 7h2v1h-2zM8 7h8v1h-8zM20 7h2v1h-2zM3 8h1v1h-1zM8 8h8v1h-8zM20 8h1v1h-1zM2 9h3v1h-3zM7 9h10v1h-10zM19 9h3v1h-3zM3 10h5v1h-5zM16 10h5v1h-5zM3 11h4v1h-4zM17 11h4v1h-4zM3 12h4v1h-4zM17 12h4v1h-4zM3 13h4v1h-4zM17 13h4v1h-4zM3 14h4v1h-4zM17 14h4v1h-4zM4 15h3v1h-3zM17 15h3v1h-3zM4 16h4v1h-4zM16 16h4v1h-4zM4 17h4v1h-4zM16 17h4v1h-4zM3 18h5v1h-5zM16 18h5v1h-5zM2 19h6v1h-6zM16 19h6v1h-6zM2 20h5v1h-5zM17 20h5v1h-5zM1 21h6v1h-6zM17 21h6v1h-6zM1 22h6v1h-6zM17 22h6v1h-6z',
-  shade: 'M1 8h1v1h-1zM22 8h1v1h-1z',
-  belly:
-    'M5 7h1v1h-1zM17 7h1v1h-1zM8 10h2v1h-2zM14 10h2v1h-2zM7 11h4v1h-4zM13 11h4v1h-4zM7 12h1v1h-1zM9 12h2v1h-2zM13 12h2v1h-2zM16 12h1v1h-1zM7 13h2v1h-2zM11 13h2v1h-2zM15 13h2v1h-2zM7 14h10v1h-10zM7 15h10v1h-10zM8 16h8v1h-8zM8 17h8v1h-8zM8 18h8v1h-8zM8 19h8v1h-8zM7 20h10v1h-10zM7 21h10v1h-10zM7 22h10v1h-10z',
-  outline:
-    'M8 1h8v1h-8zM6 2h2v1h-2zM16 2h2v1h-2zM4 3h2v1h-2zM18 3h2v1h-2zM3 4h1v1h-1zM20 4h1v1h-1zM2 5h1v1h-1zM21 5h1v1h-1zM2 6h1v1h-1zM5 6h2v1h-2zM17 6h2v1h-2zM21 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM6 7h2v1h-2zM16 7h1v1h-1zM18 7h2v1h-2zM22 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h4v1h-4zM16 8h4v1h-4zM21 8h1v1h-1zM23 8h1v1h-1zM1 9h1v1h-1zM5 9h2v1h-2zM17 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM10 10h4v1h-4zM21 10h1v1h-1zM0 11h3v1h-3zM11 11h2v1h-2zM21 11h3v1h-3zM2 12h1v1h-1zM8 12h1v1h-1zM11 12h2v1h-2zM15 12h1v1h-1zM21 12h1v1h-1zM0 13h3v1h-3zM9 13h2v1h-2zM13 13h2v1h-2zM21 13h3v1h-3zM2 14h1v1h-1zM21 14h1v1h-1zM3 15h1v1h-1zM20 15h1v1h-1zM3 16h1v1h-1zM20 16h1v1h-1zM3 17h1v1h-1zM20 17h1v1h-1zM2 18h1v1h-1zM21 18h1v1h-1zM1 19h1v1h-1zM22 19h1v1h-1zM1 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM23 22h1v1h-1zM0 23h24v1h-24z',
+
+const pill = (x: number, y: number, w: number) => `M${x + 3} ${y}h${w - 6}a3 3 0 0 1 0 6h-${w - 6}a3 3 0 0 1 0-6z`
+const dot = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 -${r * 2} 0z`
+
+export const logoViewBox = '0 0 256 256'
+
+export const logoColors = {
+  violet: '#5B3CE6',
+  ink: '#1A1446',
+  lilac: '#D9D2FF',
+  white: '#FFFFFF',
 } as const
 
-export type LogoColors = { body: string; shade: string; belly: string; outline: string }
+/** The full-colour mark, layer by layer, back to front. Use at 32 px and above. */
+export const logoLayers: readonly { fill: keyof typeof logoColors; d: string }[] = [
+  {
+    fill: 'ink',
+    d: [pill(4, 134, 38), pill(4, 154, 38), pill(214, 134, 38), pill(214, 154, 38), dot(34, 96, 10), dot(222, 96, 10)].join(''),
+  },
+  {
+    fill: 'violet',
+    d:
+      'M28 226V128C28 70 72 34 128 34C184 34 228 70 228 128V226Z' +
+      'M34 186C8 190 0 220 14 234C28 240 44 232 48 222Z' +
+      'M222 186C248 190 256 220 242 234C228 240 212 232 208 222Z',
+  },
+  {
+    fill: 'lilac',
+    d: 'M68 130C68 104 96 96 128 96C160 96 188 104 188 130C188 162 160 176 128 176C96 176 68 162 68 130ZM76 226C80 198 104 188 128 188C152 188 176 198 180 226Z',
+  },
+  {
+    fill: 'ink',
+    d: dot(88, 76, 15) + dot(168, 76, 15) + 'M112 110Q128 102 144 110Q144 124 128 130Q112 124 112 110Z',
+  },
+  { fill: 'white', d: dot(83, 70, 4.5) + dot(163, 70, 4.5) },
+]
 
-/** The mark in the brand violet, for a light or a dark page. */
-export const logoColors: LogoColors = {
-  body: '#634ecf',
-  shade: '#4636a3',
-  belly: '#d9d3ff',
-  outline: '#241a5c',
-}
+/** The mouth, drawn as a stroke in ink. */
+export const logoMouth = { d: 'M128 130V140M104 140Q116 152 128 140Q140 152 152 140', width: 5 }
+
+/** The one-colour mark for small sizes (under 32 px). Fill it with even-odd. */
+export const logoSmall =
+  'M20 232V128C20 66 68 24 128 24C188 24 236 66 236 128V232ZM62 134C62 104 92 96 128 96C164 96 194 104 194 134C194 166 164 184 128 184C92 184 62 166 62 134Z' +
+  dot(82, 74, 20) +
+  dot(174, 74, 20) +
+  dot(82, 78, 11) +
+  dot(174, 78, 11) +
+  'M108 112Q128 102 148 112Q148 132 128 140Q108 132 108 112Z'

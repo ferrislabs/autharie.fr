@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AgentControl } from './agent-control'
-import { PixelOtarie } from './pixel-otarie'
+import { Otarie } from './otarie'
 import type { Locale } from '../i18n'
 
 type Kind = 'users' | 'services' | 'agents'
@@ -173,7 +173,7 @@ function ProfileCard({ profile, kind }: { profile: Profile; kind: Kind }) {
       </div>
 
       <div className="flex items-center gap-3 border-t bg-primary/[0.04] px-5 py-3">
-        <PixelOtarie className="size-7 shrink-0" />
+        <Otarie className="size-7 shrink-0" />
         <p className="text-sm text-muted-foreground">{profile.watch}</p>
       </div>
     </div>

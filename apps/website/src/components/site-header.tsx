@@ -2,7 +2,6 @@ import { cn } from '@explainer/ui'
 import { useEffect, useRef, useState } from 'react'
 import { localePath, switchPath, useUi, type Locale } from '../i18n'
 import { primaryCta } from '../platform'
-import { logoColors, logoPaths } from './logo-paths'
 
 interface SiteHeaderProps {
   docsUrl?: string
@@ -90,20 +89,13 @@ export function SiteHeader({
       />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <a href={href('/')} className="group flex items-center gap-2.5">
-          <svg
-            viewBox="0 0 24 24"
-            width={36}
+          <img
+            src="/brand/logo-horizontal.svg"
+            width={122}
             height={36}
-            shapeRendering="crispEdges"
+            alt="Autharie"
             className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          >
-            <path fill={logoColors.body} d={logoPaths.body} />
-            <path fill={logoColors.shade} d={logoPaths.shade} />
-            <path fill={logoColors.belly} d={logoPaths.belly} />
-            <path fill={logoColors.outline} d={logoPaths.outline} />
-          </svg>
-          <span className="text-lg font-semibold tracking-tight">Autharie</span>
+          />
         </a>
 
         <nav aria-label={t('mainNav')} className="hidden items-center gap-0.5 lg:flex">

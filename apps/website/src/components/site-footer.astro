@@ -55,7 +55,7 @@ const pathname = Astro.url.pathname
 
 <footer class="relative overflow-hidden border-t border-white/10 bg-deep text-white">
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_100%,oklch(0.52_0.19_285/0.45),transparent)]"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(91_60_230/0.45),transparent)]"
     aria-hidden="true"
   >
   </div>
@@ -64,8 +64,7 @@ const pathname = Astro.url.pathname
     <div class="grid gap-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
       <div class="sm:col-span-3 lg:col-span-1 lg:pr-8">
         <a href={localePath(locale, '/')} class="inline-flex items-center gap-2.5">
-          <Logo size={36} />
-          <span class="text-lg font-semibold tracking-tight">Autharie</span>
+          <Logo white />
         </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/60">{t('footerBlurb')}</p>
       </div>
@@ -92,12 +91,11 @@ const pathname = Astro.url.pathname
     </div>
 
     <div class="relative mt-20 min-h-[170px]">
-      <p
-        class="pointer-events-none select-none text-center text-[24vw] font-semibold leading-[0.8] tracking-tighter text-white/[0.07] sm:text-[16vw] lg:text-[13.5rem]"
+      <div
+        class="pointer-events-none mx-auto aspect-[425.8/110] w-[78%] max-w-[760px] bg-white/[0.07] [mask:url(/brand/wordmark.svg)_center/contain_no-repeat]"
         aria-hidden="true"
       >
-        Autharie
-      </p>
+      </div>
       <FooterMascot />
     </div>
 
