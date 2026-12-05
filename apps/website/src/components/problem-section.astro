@@ -13,53 +13,187 @@ const copy = {
     lead: 'Sign in built by hand for your users, API keys lying around for your services, and now AI agents acting on their own. Each one ends up with its own rules, and nobody sees the whole picture.',
     items: [
       {
+        icon: 'user',
         title: 'Your users',
         description: 'Two-factor, passkeys, company SSO: weeks of work before the first customer, then security fixes to keep up with.',
       },
       {
+        icon: 'key',
         title: 'Your services',
         description: 'Shared API keys, never rotated, that open far more than the service needs.',
       },
       {
+        icon: 'bot',
         title: 'Your AI agents',
         description: 'Rights that are too broad, no record of who started them, and no stop button when they run away.',
       },
     ],
+    mock: {
+      file: 'auth/TODO.md',
+      todo: [
+        ['Password sign in', 'Done', 'done'],
+        ['Two-factor', 'In progress', 'doing'],
+        ['Passkeys', 'To do', 'todo'],
+        ['Company SSO', 'To do', 'todo'],
+      ],
+      keyFile: '.env (copied 6 times)',
+      keyMeta: [
+        ['Created', '412 days ago'],
+        ['Used by', '6 services'],
+        ['Access', 'Everything'],
+      ],
+      keyWarn: 'Never rotated',
+      agent: 'Accounting assistant',
+      action: 'Bank transfer · 4,800 €',
+      agentMeta: [
+        ['Started by', 'Unknown'],
+        ['Rule', 'None'],
+      ],
+      stop: 'Stop',
+      stopNote: 'No way to stop it',
+    },
   },
   fr: {
     title: 'Utilisateurs, services, agents : trois identités, souvent trois bricolages',
     lead: 'Une connexion codée à la main pour vos utilisateurs, des clés API qui traînent pour vos services, et maintenant des agents IA qui agissent seuls. Chacun finit avec ses propres règles, et personne n’a la vue d’ensemble.',
     items: [
       {
+        icon: 'user',
         title: 'Vos utilisateurs',
         description: 'Double authentification, passkeys, SSO d’entreprise : des semaines de travail avant le premier client, puis des correctifs de sécurité à suivre.',
       },
       {
+        icon: 'key',
         title: 'Vos services',
         description: 'Des clés API partagées, jamais renouvelées, qui ouvrent bien plus que ce dont le service a besoin.',
       },
       {
+        icon: 'bot',
         title: 'Vos agents IA',
         description: 'Des droits trop larges, aucune trace de qui les a lancés, et pas de bouton stop quand ils s’emballent.',
       },
     ],
+    mock: {
+      file: 'auth/TODO.md',
+      todo: [
+        ['Connexion par mot de passe', 'Fait', 'done'],
+        ['Double authentification', 'En cours', 'doing'],
+        ['Passkeys', 'À faire', 'todo'],
+        ['SSO d’entreprise', 'À faire', 'todo'],
+      ],
+      keyFile: '.env (copié 6 fois)',
+      keyMeta: [
+        ['Créée', 'il y a 412 jours'],
+        ['Utilisée par', '6 services'],
+        ['Accès', 'Tout'],
+      ],
+      keyWarn: 'Jamais renouvelée',
+      agent: 'Assistant compta',
+      action: 'Virement · 4 800 €',
+      agentMeta: [
+        ['Lancé par', 'Inconnu'],
+        ['Règle', 'Aucune'],
+      ],
+      stop: 'Stop',
+      stopNote: 'Impossible de l’arrêter',
+    },
   },
 }
 const t = copy[locale]
+const m = t.mock
+
+/* Stroke icons on the brand kit's grid: 24 px, 2 px stroke, round ends. */
+const icons: Record<string, string> = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12 20 3M16 7l3 3"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 14h.01M15 14h.01"/>',
+}
+
+const statusClass: Record<string, string> = {
+  done: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  doing: 'bg-amber-50 text-amber-800 ring-amber-200',
+  todo: 'bg-surface text-muted-foreground ring-border',
+}
 ---
 
-<section id="problem" class="scroll-mt-20 border-y bg-surface/50">
-  <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+<section id="problem" class="scroll-mt-20 border-y bg-surface">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:py-24">
     <div class="max-w-3xl">
       <h2 class="text-balance text-3xl sm:text-[2.6rem] sm:leading-[1.1]">{t.title}</h2>
       <p class="mt-5 text-lg text-muted-foreground">{t.lead}</p>
     </div>
-    <ul class="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-10">
+
+    <ul class="mt-12 grid gap-5 md:grid-cols-3">
       {
-        t.items.map((item) => (
-          <li class="border-t-2 border-ink pt-5">
-            <h3 class="font-semibold">{item.title}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+        t.items.map((item, i) => (
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-resting">
+            <div class="relative flex h-56 items-center justify-center bg-violet-wash/50 bg-[url(/brand/pattern-light.svg)] bg-[size:48px_48px] bg-center px-5" aria-hidden="true">
+              {i === 0 && (
+                <div class="w-full max-w-[260px] rotate-[-1.5deg] rounded-xl bg-white p-3.5 shadow-raised ring-1 ring-ink/5">
+                  <p class="font-mono text-micro text-muted-foreground">{m.file}</p>
+                  <ul class="mt-2.5 space-y-2">
+                    {m.todo.map(([label, status, tone]) => (
+                      <li class="flex items-center justify-between gap-3 text-xs">
+                        <span class={tone === 'todo' ? 'text-muted-foreground' : 'text-ink'}>{label}</span>
+                        <span class={`shrink-0 rounded-full px-2 py-0.5 text-micro font-medium ring-1 ${statusClass[tone]}`}>{status}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {i === 1 && (
+                <div class="w-full max-w-[260px] rotate-[1deg] rounded-xl bg-white p-3.5 shadow-raised ring-1 ring-ink/5">
+                  <p class="font-mono text-micro text-muted-foreground">{m.keyFile}</p>
+                  <p class="mt-2 truncate rounded-md bg-ink px-2.5 py-1.5 font-mono text-xs text-white">
+                    API_KEY=sk_live_9f3a<span class="text-white/40">••••</span>c21
+                  </p>
+                  <dl class="mt-3 space-y-1.5 text-xs">
+                    {m.keyMeta.map(([k, v], j) => (
+                      <div class="flex justify-between gap-3">
+                        <dt class="text-muted-foreground">{k}</dt>
+                        <dd class={j === 2 ? 'font-semibold text-ink' : 'text-ink'}>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p class="mt-3 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-micro font-medium text-amber-800 ring-1 ring-amber-200">{m.keyWarn}</p>
+                </div>
+              )}
+
+              {i === 2 && (
+                <div class="w-full max-w-[260px] rotate-[-1deg] rounded-xl bg-white p-3.5 shadow-raised ring-1 ring-ink/5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex size-7 shrink-0 items-center justify-center rounded-lg bg-ink text-micro font-semibold text-white">AC</span>
+                    <div class="min-w-0">
+                      <p class="truncate text-xs font-semibold text-ink">{m.agent}</p>
+                      <p class="truncate text-micro text-muted-foreground">{m.action}</p>
+                    </div>
+                  </div>
+                  <dl class="mt-3 space-y-1.5 text-xs">
+                    {m.agentMeta.map(([k, v]) => (
+                      <div class="flex justify-between gap-3">
+                        <dt class="text-muted-foreground">{k}</dt>
+                        <dd class="font-medium text-ink">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div class="mt-3 flex items-center gap-2.5">
+                    <span class="rounded-md border border-dashed px-2.5 py-1 text-xs font-medium text-muted-foreground/70 line-through">{m.stop}</span>
+                    <span class="text-micro text-muted-foreground">{m.stopNote}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-1 flex-col border-t p-6">
+              <div class="flex items-center gap-3">
+                <span class="flex size-9 items-center justify-center rounded-lg bg-violet-wash text-primary">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[item.icon]} />
+                </span>
+                <h3 class="text-lg">{item.title}</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+            </div>
           </li>
         ))
       }
