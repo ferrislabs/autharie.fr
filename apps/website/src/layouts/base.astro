@@ -35,7 +35,7 @@ const jsonLd = [
     '@type': 'Organization',
     name: 'Autharie',
     url: site.href,
-    logo: new URL('/logo.svg', site).href,
+    logo: new URL('/brand/logo-symbol.png', site).href,
     sameAs: ['https://github.com/ferriskey'],
   },
   {
@@ -54,17 +54,20 @@ const jsonLd = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href={siteConfig.favicon} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap"
     />
     <link rel="canonical" href={canonical} />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={alt(l)} />)}
     <link rel="alternate" hreflang="x-default" href={alt('en')} />
-    <meta name="theme-color" content="#fdfdfe" />
+    <meta name="theme-color" content="#5B3CE6" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="description" content={metaDescription} />
     <meta property="og:site_name" content="Autharie" />

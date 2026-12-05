@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PixelOtarie } from './pixel-otarie'
+import { Otarie } from './otarie'
 import type { Locale } from '../i18n'
 
 const STEP_MS = 3200
@@ -250,7 +250,7 @@ export function AgentControl({ locale = 'en' }: { locale?: Locale }) {
 
       <div className="flex items-center gap-3 border-t bg-primary/[0.04] px-5 py-3">
         <span key={watchKey} className={`shrink-0 ${alert ? 'otarie-alert' : ''}`}>
-          <PixelOtarie className="size-7" />
+          <Otarie className="size-7" />
         </span>
         <p className={`text-sm ${alert ? 'font-medium text-ink' : 'text-muted-foreground'}`}>{watch}</p>
       </div>

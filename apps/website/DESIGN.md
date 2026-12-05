@@ -2,62 +2,60 @@
 name: Autharie
 description: Your AI agents do the work. You stay in control.
 colors:
-  autharie-violet: "oklch(0.52 0.19 285)"
-  violet-soft: "oklch(0.78 0.13 285)"
-  violet-foreground: "oklch(0.99 0 0)"
-  ink: "oklch(0.17 0.012 285)"
-  deep-night: "oklch(0.19 0.024 285)"
-  paper: "oklch(0.994 0.002 285)"
-  lavender-surface: "oklch(0.975 0.004 285)"
+  autharie-violet: "#5B3CE6"
+  violet-strong: "#4A2FC4"
+  violet-soft: "#D9D2FF"
+  violet-foreground: "#FFFFFF"
+  ink: "#1A1446"
+  deep-night: "#1A1446"
+  paper: "#FFFFFF"
+  lavender-surface: "#F7F6FC"
+  violet-wash: "#F1EEFF"
   canvas-lavender: "#f6f4ff"
-  card-white: "oklch(1 0 0)"
-  quiet-grey: "oklch(0.52 0.014 285)"
-  hairline: "oklch(0.905 0.005 285)"
+  card-white: "#FFFFFF"
+  quiet-grey: "#5B577A"
+  hairline: "#E4E0F5"
+  azure: "#2F5BE8"
+  coral: "#FF7A59"
   verdict-allowed: "oklch(0.508 0.118 165.612)"
   verdict-blocked: "oklch(0.505 0.213 27.518)"
   verdict-stopped: "oklch(0.769 0.188 70.08)"
-  otarie-body: "#634ecf"
-  otarie-shade: "#4636a3"
-  otarie-belly: "#d9d3ff"
-  otarie-outline: "#241a5c"
-  otarie-light: "#8f7ef5"
 typography:
   display:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 6vw, 4rem)"
-    fontWeight: 600
+    fontWeight: 800
     lineHeight: 1.04
-    letterSpacing: "-0.028em"
-    fontFeature: "'ss01' on, 'cv05' on"
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 4vw, 2.6rem)"
-    fontWeight: 600
+    fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: "-0.028em"
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.4
-    letterSpacing: "-0.028em"
+    letterSpacing: "-0.02em"
   body:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   lead:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.14em"
   micro:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.45
@@ -130,7 +128,7 @@ components:
 
 **Creative North Star: "The Watchful Sea Lion"**
 
-Autharie watches over what your agents do so you do not have to. The system is attentive and kind rather than alarmist: calm lavender paper, one confident violet, and a pixel-art sea lion that signs every surface. Vigilance shows through precision (every decision has a verdict and a reason, every action has a time) and warmth shows through the mascot, plain language and rounded, friendly forms.
+Autharie watches over what your agents do so you do not have to. The system is attentive and kind rather than alarmist: white paper, one confident violet with ink, and the sea lion from the brand kit that signs every surface. Vigilance shows through precision (every decision has a verdict and a reason, every action has a time) and warmth shows through the mascot, plain language and rounded, friendly forms.
 
 The interface explains itself by showing the product at work. Hero and section visuals are live product moments (a rule written as a sentence, a decision with "because", a stop button that works), never abstract illustrations. Light sections carry the story; a few deep-night sections (Europe, Premium, final call to action) mark moments of trust and commitment.
 
@@ -140,7 +138,7 @@ Depth is moving from flat toward layered: the incumbent system relies on hairlin
 - One accent (Autharie Violet) on light lavender paper, with deep-night bands for trust moments.
 - Product moments instead of illustrations; every animated visual can be read without motion.
 - Verdict colours (allowed, blocked, stopped) are semantic and never decorative.
-- The pixel sea lion is the signature: crisp pixels, never blurred, never redrawn.
+- The sea lion (brand kit, December 2026) is the signature: never redrawn, recoloured or retyped. The name "Autharie" in a logo is always the supplied file, never typed text.
 - Plain type, tight headlines, mono only for data (times, traces, code, tags).
 
 ## Colors
@@ -148,18 +146,23 @@ Depth is moving from flat toward layered: the incumbent system relies on hairlin
 A single violet voice over cool lavender neutrals, with three verdict colours reserved for decisions.
 
 ### Primary
-- **Autharie Violet** (oklch(0.52 0.19 285)): primary buttons, links, active states, focus rings, rule chips. The brand's only accent; it also matches the product console so the site and the app feel like one company.
-- **Violet Soft** (oklch(0.78 0.13 285)): the accent on deep-night sections (links, focus rings), where Autharie Violet would lack contrast.
+- **Autharie Violet** (#5B3CE6): primary buttons, links, active states, focus rings, rule chips. The brand's only accent; it also matches the product console so the site and the app feel like one company.
+- **Violet Strong** (#4A2FC4): pressed states and the footer shield.
+- **Violet Soft** (#D9D2FF, "lilac" in the kit): the accent on deep-night sections (links, focus rings), where Autharie Violet would lack contrast; also the sea lion's muzzle.
+- **Azure** (#2F5BE8): links and charts only. **Coral** (#FF7A59): one detail per page at most, always with ink text, never white.
 
 ### Neutral
-- **Ink** (oklch(0.17 0.012 285)): body text and headlines; also the dark tile behind agent initials.
-- **Deep Night** (oklch(0.19 0.024 285)): full-bleed dark sections and the Premium plan card. Text on it uses white at 70% for leads and 60% for secondary copy.
-- **Paper** (oklch(0.994 0.002 285)): page background.
-- **Lavender Surface** (oklch(0.975 0.004 285)): alternating section bands and quiet insets.
+- **Ink** (#1A1446): body text and headlines; also the dark tile behind agent initials.
+- **Deep Night** (#1A1446, the kit's ink): full-bleed dark sections and the Premium plan card. Text on it uses white at 70% for leads and 60% for secondary copy.
+- **Paper** (#FFFFFF): page background.
+- **Lavender Surface** (#F7F6FC, "mist" in the kit): alternating section bands and quiet insets.
 - **Canvas Lavender** (#f6f4ff): the background of product canvases (rules editor), with a dotted grid.
-- **Card White** (oklch(1 0 0)): cards, nodes, inputs.
-- **Quiet Grey** (oklch(0.52 0.014 285)): secondary text, nav links, timestamps. Keeps 5:1 or better on every light surface.
-- **Hairline** (oklch(0.905 0.005 285)): borders and dividers, and the background grid.
+- **Card White** (#FFFFFF): cards, nodes, inputs.
+- **Quiet Grey** (#5B577A, "slate" in the kit): secondary text, nav links, timestamps. Keeps 5:1 or better on every light surface.
+- **Hairline** (#E4E0F5): borders and dividers.
+
+### Brand pattern
+The kit's pattern: the sea lion's eyes (dots) and whiskers (pairs of dashes), on a 96px tile drawn at 72px. Two cuts in `public/brand/`: `pattern-light.svg` (lilac on white, `bg-motif`, fading out from the top of the hero and page headers; also behind the problem-section mock-ups at 48px) and `pattern-violet.svg` (violet on violet, `bg-motif-violet`, the final call to action, masked plain in the middle). Never behind long text. Product canvases keep their dotted grid: it belongs to the product, not the brand.
 
 ### Verdict colours
 - **Allowed** (oklch(0.508 0.118 165.612)): an action that went through. Used as text on a pale green tint, or as a solid badge.
@@ -167,8 +170,7 @@ A single violet voice over cool lavender neutrals, with three verdict colours re
 - **Stopped** (oklch(0.769 0.188 70.08)): an agent cut automatically by a safety. Paired with dark text when solid.
 
 ### Mascot palette
-- **Otarie Body** (#634ecf), **Otarie Shade** (#4636a3), **Otarie Belly** (#d9d3ff), **Otarie Outline** (#241a5c): the four layers of the 24 by 24 pixel sea lion. Used only in the mark.
-- **Otarie Light** (#8f7ef5): the highlight edge of the pixel shield the sea lion guards in the footer.
+The sea lion uses Autharie Violet (body), Violet Soft (muzzle), Ink (eyes, nose, whiskers) and white (eye highlights). Nothing else.
 
 ### Named Rules
 **The One Voice Rule.** Autharie Violet is the only accent. Green, red and amber exist only to say what happened to an action.
@@ -177,16 +179,16 @@ A single violet voice over cool lavender neutrals, with three verdict colours re
 
 ## Typography
 
-**Display Font:** Instrument Sans (with ui-sans-serif, system-ui)
-**Body Font:** Instrument Sans
+**Display Font:** Figtree (with ui-sans-serif, system-ui)
+**Body Font:** Figtree
 **Label/Mono Font:** JetBrains Mono (with ui-monospace)
 
 **Character:** A friendly grotesque with tight negative tracking on headings gives a modern, confident voice without coldness. Mono appears only where the content is data: times, traces, tags, code.
 
 ### Hierarchy
-- **Display** (600, clamp(2.25rem, 6vw, 4rem), 1.04): the one h1 of full-width page heroes (home, technology). On the home page, two lines with the second in Autharie Violet. Pages whose h1 shares a column with a form (contact) use Headline.
-- **Headline** (600, clamp(1.875rem, 4vw, 2.6rem), 1.1): one per section, balanced wrapping. Every section headline uses this size, manifesto and final call to action included.
-- **Title** (600, 1.125rem, 1.4): card and step titles.
+- **Display** (800, clamp(2.25rem, 6vw, 4rem), 1.04): the one h1 of full-width page heroes (home, technology). On the home page, two lines with the second in Autharie Violet. Pages whose h1 shares a column with a form (contact) use Headline.
+- **Headline** (800, clamp(1.875rem, 4vw, 2.6rem), 1.1): one per section, balanced wrapping. Every section headline uses this size, manifesto and final call to action included.
+- **Title** (700, 1.125rem, 1.4): card and step titles.
 - **Body** (400, 1rem, 1.6): descriptions, kept to about 65ch.
 - **Lead** (400, 1.125rem, 1.6): section intros in Quiet Grey.
 - **Label** (600, 0.75rem, 0.14em, uppercase): small section labels inside product mock-ups (The rule, Right now, History). Never above a page heading.
@@ -207,16 +209,16 @@ Centred container of 1152px (max-w-6xl) with 20px gutters. Sections breathe with
 Layered. Hairline borders still define structure, and three violet-tinted shadow steps give relief: cards rest on the page, mock-ups float inside their cards, and the product moment is lifted above its section.
 
 ### Shadow Vocabulary
-- **Resting** (`shadow-resting`: `0 1px 2px oklch(0.17 0.012 285 / 0.04), 0 2px 6px -2px oklch(0.17 0.012 285 / 0.06)`): cards on the page.
-- **Raised** (`shadow-raised`: `0 2px 4px -1px oklch(0.17 0.012 285 / 0.06), 0 10px 24px -8px oklch(0.52 0.19 285 / 0.18)`): mock-ups floating inside their cards, on lavender art bands.
-- **Product lift** (`shadow-lift`: `0 2px 6px -2px oklch(0.17 0.012 285 / 0.08), 0 24px 48px -16px oklch(0.52 0.19 285 / 0.28), 0 48px 96px -32px oklch(0.17 0.012 285 / 0.18)`): the hero agent card (on a lavender plate) and the rules canvas.
+- **Resting** (`shadow-resting`: `0 1px 2px rgb(26 20 70 / 0.04), 0 2px 6px -2px rgb(26 20 70 / 0.06)`): cards on the page.
+- **Raised** (`shadow-raised`: `0 2px 4px -1px rgb(26 20 70 / 0.06), 0 10px 24px -8px rgb(91 60 230 / 0.18)`): mock-ups floating inside their cards, on lavender art bands.
+- **Product lift** (`shadow-lift`: `0 2px 6px -2px rgb(26 20 70 / 0.08), 0 24px 48px -16px rgb(91 60 230 / 0.28), 0 48px 96px -32px rgb(26 20 70 / 0.18)`): the hero agent card (on a lavender plate) and the rules canvas.
 
 ### Named Rules
 **The Lifted Product Rule.** The product moment is the highest object on its screen; nothing decorative sits above it.
 
 ## Shapes
 
-Friendly, consistent rounding. Large containers and section cards use 16px corners, product nodes and inner panels 8 to 12px, buttons 6px, and chips and nav links are fully rounded pills. The pixel sea lion is the deliberate exception: square pixels with crisp edges (`shape-rendering: crispEdges`), never smoothed.
+Friendly, consistent rounding. Large containers and section cards use 16px corners, product nodes and inner panels 8 to 12px, buttons 6px, and chips and nav links are fully rounded pills.
 
 ## Components
 
@@ -248,17 +250,17 @@ The hero product moment: agent identity with initials tile and status pill, a st
 ### Rules canvas (signature)
 A Canvas Lavender board with a dotted grid, read left to right under mono column labels (Who, If, Then). White nodes with 8 to 12px corners, curved connectors that animate with travelling dashes in verdict colours, a forbidden tool marked with a dashed red border and a "Never" tag, and an end-to-end trace below.
 
-### Pixel sea lion mark
-The 24 by 24 pixel logo in its four layer colours. Appears in the header, the footer and as the watermark of product canvases.
+### Logo and sea lion mark
+Files from the brand kit in `public/brand/` and `src/components/logo-paths.ts`. The horizontal logo (`logo-horizontal.svg`, 36px high, 120px wide minimum) sits in the header; its white cut in the footer. The full-colour sea lion is for 32px and up; under 32px (product mock-ups) use the one-colour small cut in Autharie Violet. The footer sea lion rises from behind the kit's shield, filled in Violet Strong.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** keep Autharie Violet as the single accent and use verdict colours only for decisions, always with a word.
 - **Do** show the product working (rule, decision, reason, stop) instead of describing infrastructure.
-- **Do** write rules as sentences in Instrument Sans; reserve JetBrains Mono for times, traces, tags and code.
+- **Do** write rules as sentences in Figtree; reserve JetBrains Mono for times, traces, tags and code.
 - **Do** give every animation a readable static state and honour `prefers-reduced-motion`.
-- **Do** render the sea lion with crisp pixels.
+- **Do** use the logo files as supplied; the name is never retyped, not even as a watermark.
 
 ### Don't:
 - **Don't** use emojis or decorative symbols (ticks, crosses, stars, clocks) in place of words or icons.
@@ -267,4 +269,4 @@ The 24 by 24 pixel logo in its four layer colours. Appears in the header, the fo
 - **Don't** set text below 0.6875rem (Micro).
 - **Don't** put technical identifiers (scopes, IP ranges, API method names) on home page visuals; they belong in code views and on /technology.
 - **Don't** show founder names or faces as a headline, customer logos, testimonials or numbers that do not exist.
-- **Don't** blur, recolour or redraw the sea lion.
+- **Don't** stretch, recolour, add effects to or redraw the sea lion.

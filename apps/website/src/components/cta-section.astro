@@ -29,12 +29,18 @@ const t = copy[locale]
 const cta = primaryCta(locale, consoleUrl)
 ---
 
-<section class="bg-deep text-white">
+<section class="on-brand relative isolate overflow-hidden bg-primary text-white">
+  <!-- The brand pattern on the edges, the middle kept plain so the text stays clean. -->
+  <div
+    class="bg-motif-violet pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_55%_70%_at_50%_50%,transparent_35%,black_80%)]"
+    aria-hidden="true"
+  >
+  </div>
   <div class="mx-auto max-w-6xl px-5 py-20 text-center sm:py-28">
     <h2 class="mx-auto max-w-2xl text-3xl text-white sm:text-[2.6rem] sm:leading-[1.1]">
       {t.title}
     </h2>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-white/70">
+    <p class="mx-auto mt-5 max-w-xl text-lg text-white/85">
       {t.body}
     </p>
     <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -47,11 +53,11 @@ const cta = primaryCta(locale, consoleUrl)
       </a>
       <a
         href={localePath(locale, '/contact')}
-        class="inline-flex h-11 items-center gap-2 rounded-md border border-white/25 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+        class="inline-flex h-11 items-center gap-2 rounded-md border border-white/40 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
       >
         <span>{t.talk}</span>
       </a>
     </div>
-    <p class="mx-auto mt-6 max-w-md text-sm text-white/70">{t.next}</p>
+    <p class="mx-auto mt-6 max-w-md text-sm text-white/80">{t.next}</p>
   </div>
 </section>

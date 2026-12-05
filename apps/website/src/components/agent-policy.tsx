@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PixelOtarie } from './pixel-otarie'
+import { Otarie } from './otarie'
 import type { Locale } from '../i18n'
 
 const STEP_MS = 3400
@@ -280,7 +280,7 @@ export function AgentPolicy({ locale = 'en' }: { locale?: Locale }) {
     <div className="overflow-hidden rounded-2xl bg-[#f6f4ff] text-left ring-1 ring-primary/15 shadow-lift">
       <div className="flex h-11 items-center gap-3 border-b border-primary/10 bg-white/70 px-4">
         <span className="hidden sm:block">
-          <PixelOtarie />
+          <Otarie />
         </span>
         <div className="flex rounded-md border bg-white p-0.5">
           {(['visual', 'code'] as const).map((v) => (

@@ -6,7 +6,7 @@ const copy = {
   en: { controls: 'Appearance', accent: 'Accent', lang: 'Language', social: 'Sign in with a company directory', passkey: 'Passkey sign in', title: 'Sign in to Acme', email: 'Email', pass: 'Password', cta: 'Continue', or: 'or', dir: 'Company directory', pk: 'Use a passkey', colors: ['Violet', 'Teal', 'Orange', 'Blue'], note: 'Your login, your colours. The service behind it stays ours to run.' },
   fr: { controls: 'Apparence', accent: 'Couleur', lang: 'Langue', social: 'Connexion par annuaire d’entreprise', passkey: 'Connexion par passkey', title: 'Connexion à Acme', email: 'E-mail', pass: 'Mot de passe', cta: 'Continuer', or: 'ou', dir: 'Annuaire d’entreprise', pk: 'Utiliser une passkey', colors: ['Violet', 'Sarcelle', 'Orange', 'Bleu'], note: 'Votre connexion, vos couleurs. Le service derrière reste à nous d’exploiter.' },
 }
-const accents = ['#634ecf', '#0f766e', '#c2410c', '#1d4ed8']
+const accents = ['#5b3ce6', '#0f766e', '#c2410c', '#1d4ed8']
 
 export default function LoginBranding({ locale = 'en' }: { locale?: 'en' | 'fr' }) {
   const [lang, setLang] = useState(locale)

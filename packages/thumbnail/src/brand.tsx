@@ -2,25 +2,30 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
 import satori from 'satori'
-import { logoColors, logoPaths } from './logo'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
-const font = (weight: number) => readFileSync(resolve(__dirname, `assets/InstrumentSans-${weight}.woff`))
-const fonts = [400, 500, 600, 700].map((weight) => ({
-  name: 'Instrument Sans',
+const font = (weight: number) => readFileSync(resolve(__dirname, `assets/Figtree-${weight}.woff`))
+const fonts = [400, 600, 700, 800].map((weight) => ({
+  name: 'Figtree',
   data: font(weight),
-  weight: weight as 400 | 500 | 600 | 700,
+  weight: weight as 400 | 600 | 700 | 800,
   style: 'normal' as const,
 }))
 
-// The site's tokens (apps/website/src/styles/globals.css), as hex.
-const PRIMARY = '#634ecf'
-const BACKGROUND = '#fdfdfe'
-const INK = '#0f0f15'
-const MUTED = '#686871'
-const BORDER = '#dfdfe3'
-const SURFACE = '#f6f6f9'
+// The site's tokens (apps/website/src/styles/globals.css), from the brand kit.
+const PRIMARY = '#5b3ce6'
+const BACKGROUND = '#ffffff'
+const INK = '#1a1446'
+const MUTED = '#5b577a'
+const BORDER = '#e4e0f5'
+const SURFACE = '#f7f6fc'
+// The light cut of the brand pattern (apps/website/public/brand/pattern-light.svg).
+const PATTERN_DOT = '#e2dcff'
+const PATTERN_DASH = '#eae6fb'
+
+// The horizontal logo from the brand kit. The name is part of the file, never retyped.
+const LOGO = `data:image/svg+xml;base64,${readFileSync(resolve(__dirname, 'assets/logo-horizontal.svg')).toString('base64')}`
 
 export const BRAND_WIDTH = 1200
 export const BRAND_HEIGHT = 630
@@ -43,14 +48,7 @@ const flag = (
   </div>
 )
 
-const logo = (size: number) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" shapeRendering="crispEdges">
-    <path fill={logoColors.body} d={logoPaths.body} />
-    <path fill={logoColors.shade} d={logoPaths.shade} />
-    <path fill={logoColors.belly} d={logoPaths.belly} />
-    <path fill={logoColors.outline} d={logoPaths.outline} />
-  </svg>
-)
+const logo = (height: number) => <img src={LOGO} width={Math.round((height * 676.9) / 200)} height={height} alt="Autharie" />
 
 // Cut at a word boundary, never in the middle of a word.
 const clamp = (text: string | undefined, max: number) => {
@@ -73,7 +71,7 @@ function Row({ initials, name, kind, status, tone, agent }: { initials: string; 
           width: 40,
           height: 40,
           borderRadius: 10,
-          background: agent ? INK : 'rgba(99,78,207,0.1)',
+          background: agent ? INK : 'rgba(91,60,230,0.1)',
           color: agent ? '#ffffff' : PRIMARY,
           fontSize: 15,
           fontWeight: 600,
@@ -126,23 +124,29 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
         width: BRAND_WIDTH,
         height: BRAND_HEIGHT,
         background: BACKGROUND,
-        fontFamily: 'Instrument Sans',
+        fontFamily: 'Figtree',
         overflow: 'hidden',
       }}
     >
-      {/* The grid, fading out toward the bottom, and a soft brand glow */}
+      {/* The brand pattern (eyes and whiskers, from the identity kit), fading out toward the bottom, and a soft brand glow */}
       <svg
         width={BRAND_WIDTH}
         height={BRAND_HEIGHT}
         viewBox={`0 0 ${BRAND_WIDTH} ${BRAND_HEIGHT}`}
         style={{ position: 'absolute', top: 0, left: 0 }}
       >
-        {Array.from({ length: Math.ceil(BRAND_WIDTH / 72) + 1 }, (_, i) => (
-          <line key={`v${i}`} x1={i * 72} y1={0} x2={i * 72} y2={BRAND_HEIGHT} stroke={BORDER} strokeWidth={1} />
-        ))}
-        {Array.from({ length: Math.ceil(BRAND_HEIGHT / 72) + 1 }, (_, i) => (
-          <line key={`h${i}`} x1={0} y1={i * 72} x2={BRAND_WIDTH} y2={i * 72} stroke={BORDER} strokeWidth={1} />
-        ))}
+        {Array.from({ length: Math.ceil(BRAND_WIDTH / 72) }, (_, col) =>
+          Array.from({ length: Math.ceil(BRAND_HEIGHT / 72) }, (_, row) => (
+            <g key={`${col}-${row}`} transform={`translate(${col * 72} ${row * 72}) scale(0.75)`}>
+              <circle cx={24} cy={24} r={6} fill={PATTERN_DOT} />
+              <circle cx={72} cy={72} r={6} fill={PATTERN_DOT} />
+              <rect x={56} y={18} width={26} height={4} rx={2} fill={PATTERN_DASH} />
+              <rect x={56} y={28} width={26} height={4} rx={2} fill={PATTERN_DASH} />
+              <rect x={8} y={66} width={26} height={4} rx={2} fill={PATTERN_DASH} />
+              <rect x={8} y={76} width={26} height={4} rx={2} fill={PATTERN_DASH} />
+            </g>
+          )),
+        )}
       </svg>
       <div
         style={{
@@ -151,7 +155,7 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
           left: 60,
           width: 1000,
           height: 700,
-          backgroundImage: 'radial-gradient(circle, rgba(99,78,207,0.22) 0%, rgba(99,78,207,0) 66%)',
+          backgroundImage: 'radial-gradient(circle, rgba(91,60,230,0.22) 0%, rgba(91,60,230,0) 66%)',
         }}
       />
       <div
@@ -161,14 +165,13 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
           left: 0,
           width: BRAND_WIDTH,
           height: BRAND_HEIGHT,
-          backgroundImage: `radial-gradient(circle at 40% 0%, rgba(253,253,254,0) 0%, rgba(253,253,254,0.35) 40%, ${BACKGROUND} 80%)`,
+          backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 45%, ${BACKGROUND} 85%)`,
         }}
       />
 
       {/* Brand */}
       <div style={{ position: 'absolute', top: 52, left: 72, display: 'flex', alignItems: 'center' }}>
-        {logo(48)}
-        <div style={{ marginLeft: 12, fontSize: 32, fontWeight: 600, color: INK, letterSpacing: -0.6 }}>Autharie</div>
+        {logo(52)}
       </div>
 
       {/* Title block */}
@@ -178,11 +181,11 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
             {eyebrow}
           </div>
         )}
-        <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2, color: INK }}>
+        <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, color: INK }}>
           {title}
         </div>
         {accent && (
-          <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2, color: PRIMARY }}>
+          <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, color: PRIMARY }}>
             {accent}
           </div>
         )}
@@ -212,7 +215,7 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
         <div style={{ display: 'flex', alignItems: 'center', height: 58, padding: '0 20px', borderBottom: `1px solid ${BORDER}` }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 7, background: PRIMARY, color: '#fff', fontSize: 16, fontWeight: 600 }}>A</div>
           <div style={{ margin: '0 11px', color: '#b5b5bd', fontSize: 18 }}>/</div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, borderRadius: 12, border: `1px solid ${BORDER}`, fontSize: 12, fontWeight: 500, color: INK }}>A</div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, borderRadius: 12, border: `1px solid ${BORDER}`, fontSize: 12, fontWeight: 600, color: INK }}>A</div>
           <div style={{ marginLeft: 8, fontSize: 17, fontWeight: 600, color: INK }}>Acme</div>
           <div style={{ margin: '0 11px', color: '#b5b5bd', fontSize: 18 }}>/</div>
           <div style={{ fontSize: 17, color: MUTED }}>{copy.directory}</div>
@@ -227,7 +230,7 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
                   padding: '6px 14px',
                   borderRadius: 999,
                   fontSize: 15,
-                  fontWeight: 500,
+                  fontWeight: 600,
                   background: i === 0 ? PRIMARY : 'transparent',
                   color: i === 0 ? '#ffffff' : MUTED,
                 }}
@@ -245,10 +248,10 @@ export async function generateBrandThumbnail(options: BrandThumbnailOptions): Pr
       {/* Footer line */}
       <div style={{ position: 'absolute', left: 72, bottom: 48, display: 'flex', alignItems: 'center' }}>
         {flag}
-        <div style={{ marginLeft: 12, fontSize: 21, fontWeight: 500, color: MUTED }}>
+        <div style={{ marginLeft: 12, fontSize: 21, fontWeight: 600, color: MUTED }}>
           {copy.made}
         </div>
-        <div style={{ marginLeft: 22, paddingLeft: 22, borderLeft: `1px solid ${BORDER}`, fontSize: 21, fontWeight: 500, color: INK }}>autharie.fr</div>
+        <div style={{ marginLeft: 22, paddingLeft: 22, borderLeft: `1px solid ${BORDER}`, fontSize: 21, fontWeight: 600, color: INK }}>autharie.fr</div>
       </div>
     </div>,
     { width: BRAND_WIDTH, height: BRAND_HEIGHT, fonts },
