@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/base.astro'
+import { SiteHeader } from './site-header'
+import Icon from './icon.astro'
+import PageHeader from './page-header.astro'
+import TopicSection from './topic-section.astro'
+import SealedChannel from './sealed-channel.astro'
+import CtaSection from './cta-section.astro'
+import SiteFooter from './site-footer.astro'
+import { productBySlug } from '../data/products'
+import type { Solution } from '../data/solutions'
+import { pitches } from '../data/solution-pitch'
+import { localePath, type Locale } from '../i18n'
+
+interface Props {
+  solution: Solution
+  locale?: Locale
+}
+
+const { solution, locale = 'en' } = Astro.props
+const docsUrl = import.meta.env.PUBLIC_DOCS_URL || ''
+const consoleUrl = import.meta.env.PUBLIC_CONSOLE_URL || 'https://console.autharie.fr'
+const t = solution[locale]
+const pitch = pitches[solution.slug]
+if (!pitch) throw new Error(`No pitch for solution ${solution.slug}`)
+const p = pitch[locale]
+const columns = p.strengths.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+const related = solution.products.flatMap((slug) => productBySlug(slug) ?? [])
+
+const copy = {
+  en: {
+    strengths: 'Why Autharie, for you',
+    how: 'How:',
+    faq: 'Your questions',
+    products: 'The parts of Autharie you will use',
+    ctaTitle: 'Tell us about your project',
+    ctaBody: 'Tell us what you are building and what you need. We open your space and help you set up the first rules.',
+  },
+  fr: {
+    strengths: 'Pourquoi Autharie, pour vous',
+    how: 'Comment :',
+    faq: 'Vos questions',
+    products: 'Les briques d’Autharie que vous utiliserez',
+    ctaTitle: 'Parlez-nous de votre projet',
+    ctaBody: 'Dites-nous ce que vous construisez et ce dont vous avez besoin. Nous ouvrons votre espace et vous aidons à poser les premières règles.',
+  },
+}[locale]
+---
+
+<Base title={`${t.menu} | Autharie`} description={t.description}>
+  <SiteHeader docsUrl={docsUrl} consoleUrl={consoleUrl} locale={locale} pathname={Astro.url.pathname} client:load transition:persist={`site-header-${locale}`} />
+
+  <main id="main" tabindex="-1">
+    <PageHeader locale={locale} title={t.title} lead={t.lead} />
+
+    <section class="border-y bg-surface/50">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+        <h2 class="text-3xl sm:text-[2.6rem] sm:leading-[1.1]">{copy.strengths}</h2>
+        <ul class:list={['mt-10 grid gap-4 md:grid-cols-2', columns]}>
+          {
+            p.strengths.map((s) => (
+              <li class="flex flex-col rounded-2xl border bg-card p-6 shadow-resting">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon name={s.icon} class="size-5" />
+                </span>
+                <h3 class="mt-5 text-base font-semibold">{s.title}</h3>
+                <p class="mt-2 flex-1 text-sm text-muted-foreground">{s.text}</p>
+                <p class="mt-5 border-t pt-4 text-[13px] leading-relaxed text-muted-foreground">
+                  <span class="font-semibold text-foreground">{copy.how} </span>
+                  {s.how}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {pitch.sealed && <SealedChannel locale={locale} />}
+
+    {solution.topics.map((id, i) => <TopicSection id={id} locale={locale} flip={i % 2 === 1} />)}
+
+    <section class="border-t">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <h2 class="text-2xl sm:text-3xl">{copy.products}</h2>
+        <ul class="mt-8 grid gap-4 md:grid-cols-3">
+          {
+            related.map((p) => (
+              <li>
+                <a
+                  href={localePath(locale, `/product/${p.slug}`)}
+                  class="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-resting transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
+                >
+                  <span class="flex items-center gap-1.5 text-base font-semibold group-hover:text-primary">
+                    {p[locale].name}
+                    <Icon name="arrow" class="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </span>
+                  <span class="mt-2 text-sm text-muted-foreground">{p[locale].tagline}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="border-t">
+      <div class="mx-auto max-w-4xl px-5 py-16 sm:py-24">
+        <h2 class="text-center text-3xl sm:text-[2.6rem] sm:leading-[1.1]">{copy.faq}</h2>
+        <div class="mt-10 divide-y rounded-xl border bg-card">
+          {
+            p.faq.map((item) => (
+              <details class="group px-6">
+                <summary class="block cursor-pointer list-none py-5 text-left font-medium [&::-webkit-details-marker]:hidden">
+                  <span class="flex items-center justify-between gap-4">
+                    <span>{item.q}</span>
+                    <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="pb-6 pr-10 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <CtaSection locale={locale} title={copy.ctaTitle} body={copy.ctaBody} />
+  </main>
+
+  <SiteFooter locale={locale} />
+</Base>

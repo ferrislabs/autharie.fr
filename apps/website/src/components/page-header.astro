@@ -1,0 +1,48 @@
+---
+import Icon from './icon.astro'
+import { localePath, type Locale } from '../i18n'
+import { primaryCta } from '../platform'
+
+const consoleUrl = import.meta.env.PUBLIC_CONSOLE_URL || 'https://console.autharie.fr'
+
+interface Props {
+  locale?: Locale
+  title: [string, string]
+  lead: string
+}
+
+const { locale = 'en', title, lead } = Astro.props
+const cta = primaryCta(locale, consoleUrl)
+const talk = { en: 'Talk to us', fr: 'Nous parler' }[locale]
+---
+
+<section class="relative overflow-hidden pb-14 pt-14 sm:pb-20 sm:pt-20">
+  <div class="bg-motif pointer-events-none absolute inset-0 -z-10 h-[460px]" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[360px] w-[820px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="mx-auto max-w-4xl px-5 text-center">
+    <h1 class="text-balance text-4xl leading-[1.05] sm:text-[3.6rem] sm:leading-[1.05]">
+      <span class="block">{title[0]}</span>
+      <span class="block text-primary">{title[1]}</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">{lead}</p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href={cta.href}
+        class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <span>{cta.label}</span>
+        <Icon name="arrow" class="size-4" />
+      </a>
+      <a
+        href={localePath(locale, '/contact')}
+        class="inline-flex h-11 items-center gap-2 rounded-md border bg-card px-6 text-sm font-medium transition-colors hover:bg-accent"
+      >
+        {talk}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+---
+import SolutionPage from '../../components/solution-page.astro'
+import { solutions, type Solution } from '../../data/solutions'
+
+export const getStaticPaths = () => solutions.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }))
+
+const { solution } = Astro.props as { solution: Solution }
+---
+
+<SolutionPage solution={solution} locale="en" />

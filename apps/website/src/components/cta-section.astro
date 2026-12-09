@@ -7,9 +7,12 @@ const consoleUrl = import.meta.env.PUBLIC_CONSOLE_URL || 'https://console.authar
 
 interface Props {
   locale?: Locale
+  /** Replace the agent-focused heading and body, for pages about something else. */
+  title?: string
+  body?: string
 }
 
-const { locale = 'en' } = Astro.props
+const { locale = 'en', title, body } = Astro.props
 
 const copy = {
   en: {
@@ -25,7 +28,7 @@ const copy = {
     talk: 'Parler aux fondateurs',
   },
 }
-const t = copy[locale]
+const t = { ...copy[locale], ...(title && { title }), ...(body && { body }) }
 const cta = primaryCta(locale, consoleUrl)
 ---
 
