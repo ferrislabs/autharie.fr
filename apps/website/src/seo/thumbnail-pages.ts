@@ -1,4 +1,6 @@
 import type { StaticPage } from '@explainer/thumbnail/integration'
+import { products } from '../data/products'
+import { solutions } from '../data/solutions'
 
 /**
  * One social card per page, generated at build time from the same copy the
@@ -47,6 +49,8 @@ const fixed = {
 
 const prefix = { en: '', fr: '/fr' } as const
 
+const firstSentence = (text: string) => text.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? text
+
 export const thumbnailPages: StaticPage[] = (['en', 'fr'] as const).flatMap((locale) => {
   const p = prefix[locale]
   return [
@@ -55,6 +59,20 @@ export const thumbnailPages: StaticPage[] = (['en', 'fr'] as const).flatMap((loc
       path: `${p}/${slug}`,
       locale,
       ...fixed[locale][slug],
+    })),
+    ...products.map((product) => ({
+      path: `${p}/product/${product.slug}`,
+      locale,
+      title: product[locale].title[0],
+      accent: product[locale].title[1],
+      description: product[locale].tagline,
+    })),
+    ...solutions.map((solution) => ({
+      path: `${p}/solutions/${solution.slug}`,
+      locale,
+      title: solution[locale].title[0],
+      accent: solution[locale].title[1],
+      description: firstSentence(solution[locale].lead),
     })),
   ]
 })

@@ -1,0 +1,130 @@
+---
+import Icon from './icon.astro'
+import type { Locale } from '../i18n'
+
+interface Props {
+  locale?: Locale
+}
+
+const { locale = 'en' } = Astro.props
+
+const copy = {
+  en: {
+    title: 'Encrypted from your cluster to your browser',
+    lead: 'When you open the users or applications of an instance in the console, the answer is encrypted in your cluster for your browser alone. Autharie relays ciphertext it cannot read, hands it over once, then deletes it.',
+    browser: { name: 'Your browser', role: 'Creates a one-time key', detail: 'RSA-OAEP key pair, generated with WebCrypto for this request only. The private key never leaves the tab.' },
+    autharie: { name: 'Autharie', role: 'Checks, records, relays', detail: 'Checks your right, records who asked for what, never the answer. Holds no credential to your instance.' },
+    cluster: { name: 'Your cluster', role: 'Answers and seals', detail: 'The data plane runs the request against FerrisKey and seals the result with AES-GCM, its key wrapped for your browser.' },
+    request: 'Request and public key',
+    sealed: 'Sealed result',
+    log: [
+      ['Lea M. asked', 'list users · realm acme'],
+      ['Result', 'ciphertext, 18 KB'],
+      ['Delivered', 'once, then deleted'],
+    ],
+    points: [
+      'Your end users are never stored in Autharie',
+      'The pull model: your cluster fetches its instructions, nothing comes in',
+      'Agent secrets follow the same path, shown once and gone after 15 minutes',
+    ],
+  },
+  fr: {
+    title: 'Chiffré de votre cluster jusqu’à votre navigateur',
+    lead: 'Quand vous ouvrez les utilisateurs ou les applications d’une instance dans la console, la réponse est chiffrée dans votre cluster pour votre navigateur seul. Autharie relaie un chiffré qu’il ne peut pas lire, le remet une fois, puis l’efface.',
+    browser: { name: 'Votre navigateur', role: 'Crée une clé à usage unique', detail: 'Une paire de clés RSA-OAEP, générée avec WebCrypto pour cette seule requête. La clé privée ne quitte jamais l’onglet.' },
+    autharie: { name: 'Autharie', role: 'Vérifie, consigne, relaie', detail: 'Vérifie votre droit, consigne qui a demandé quoi, jamais la réponse. Ne détient aucun identifiant de votre instance.' },
+    cluster: { name: 'Votre cluster', role: 'Répond et scelle', detail: 'Le data plane exécute la requête dans FerrisKey et scelle le résultat en AES-GCM, sa clé chiffrée pour votre navigateur.' },
+    request: 'Requête et clé publique',
+    sealed: 'Résultat scellé',
+    log: [
+      ['Léa M. a demandé', 'liste des utilisateurs · realm acme'],
+      ['Résultat', 'chiffré, 18 Ko'],
+      ['Remis', 'une fois, puis effacé'],
+    ],
+    points: [
+      'Vos utilisateurs finaux ne sont jamais stockés chez Autharie',
+      'Votre cluster vient chercher ses instructions, rien n’entre chez vous',
+      'Les secrets d’agent suivent le même chemin : montrés une fois, effacés après 15 minutes',
+    ],
+  },
+}
+const t = copy[locale]
+const nodes = [
+  { ...t.browser, icon: 'app-window', tone: 'bg-white' },
+  { ...t.autharie, icon: 'shield', tone: 'bg-white' },
+  { ...t.cluster, icon: 'server', tone: 'bg-white' },
+]
+---
+
+<section id="sealed" class="scroll-mt-20 border-t">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+    <div class="max-w-2xl">
+      <h2 class="text-balance text-3xl sm:text-[2.6rem] sm:leading-[1.1]">{t.title}</h2>
+      <p class="mt-5 text-lg text-muted-foreground">{t.lead}</p>
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-gradient-to-br from-violet-200 via-indigo-100 to-white p-4 ring-1 ring-border/60 sm:p-8">
+      <ol class="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        {
+          nodes.map((node, i) => (
+            <>
+              <li class="flex flex-col rounded-xl bg-white p-5 shadow-raised ring-1 ring-black/5">
+                <span class="flex items-center gap-2.5">
+                  <span class="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon name={node.icon} class="size-[18px]" />
+                  </span>
+                  <span>
+                    <span class="block text-sm font-semibold">{node.name}</span>
+                    <span class="block text-xs text-muted-foreground">{node.role}</span>
+                  </span>
+                </span>
+                <p class="mt-4 text-[13px] leading-relaxed text-muted-foreground">{node.detail}</p>
+                {i === 1 && (
+                  <dl class="mt-4 space-y-1.5 rounded-lg border bg-surface p-3 text-xs">
+                    {t.log.map(([k, v]) => (
+                      <div class="flex justify-between gap-3">
+                        <dt class="text-muted-foreground">{k}</dt>
+                        <dd class="text-right font-medium">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </li>
+              {i < 2 && (
+                <li aria-hidden="true" class="flex items-center justify-center py-1 lg:px-1">
+                  <span class="flex flex-col items-center gap-1.5 text-center">
+                    <span class="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-medium text-muted-foreground ring-1 ring-black/5">
+                      {i === 0 ? t.request : t.sealed}
+                    </span>
+                    <span class="flex items-center gap-1 text-primary">
+                      <Icon name="lock" class="size-3.5" />
+                      <svg viewBox="0 0 48 12" class="hidden h-3 w-12 lg:block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                        <path d="M2 6h44M38 1l6 5-6 5M10 1L4 6l6 5" stroke-dasharray={i === 1 ? '3 3' : undefined} />
+                      </svg>
+                      <svg viewBox="0 0 12 28" class:list={['h-7 w-3 lg:hidden', i === 1 && 'rotate-180']} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                        <path d="M6 2v24M1 20l5 6 5-6" />
+                      </svg>
+                    </span>
+                  </span>
+                </li>
+              )}
+            </>
+          ))
+        }
+      </ol>
+    </div>
+
+    <ul class="mt-8 grid gap-3 md:grid-cols-3">
+      {
+        t.points.map((point) => (
+          <li class="flex items-start gap-3 text-sm">
+            <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <Icon name="check" class="size-3" />
+            </span>
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

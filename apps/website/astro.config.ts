@@ -9,31 +9,38 @@ import { thumbnailPages } from './src/seo/thumbnail-pages'
 export const SITE = process.env.PUBLIC_WEBSITE_URL || 'https://autharie.fr'
 
 /**
- * The product and solution pages are gone. A dynamic redirect needs the same
- * params on both sides, so each old slug is listed and sent to the home page.
+ * Pages from the first version of the site. A dynamic redirect needs the same
+ * params on both sides, so each old slug is listed with where it goes now.
  */
-const retiredPages = {
-  products: ['deploy', 'identity', 'operate', 'observe', 'secure', 'regions'],
-  solutions: [
-    'platform-engineers',
-    'developers',
-    'security-compliance',
-    'product-teams',
-    'startups',
-    'associations',
-    'enterprise',
-    'financial-services',
-    'healthcare',
-    'public-sector',
-    'b2b-saas',
-  ],
+const retiredPages: Record<string, Record<string, string>> = {
+  products: {
+    deploy: '/',
+    identity: '/product/identities',
+    operate: '/',
+    observe: '/product/observability',
+    secure: '/product/security',
+    regions: '/solutions/data-in-france',
+  },
+  solutions: {
+    'platform-engineers': '/solutions/cto',
+    developers: '/solutions/cto',
+    'security-compliance': '/product/security',
+    'product-teams': '/solutions/product-owners',
+    startups: '/solutions/ai-startups',
+    enterprise: '/solutions/growing-companies',
+    'financial-services': '/',
+    healthcare: '/',
+    'public-sector': '/solutions/data-in-france',
+  },
 }
+
+const localized = (locale: '' | '/fr', path: string) => (path === '/' ? locale || '/' : `${locale}${path}`)
 
 const retiredRedirects = Object.fromEntries(
   Object.entries(retiredPages).flatMap(([section, slugs]) =>
-    slugs.flatMap((slug) => [
-      [`/${section}/${slug}`, '/'],
-      [`/fr/${section}/${slug}`, '/fr'],
+    Object.entries(slugs).flatMap(([slug, target]) => [
+      [`/${section}/${slug}`, localized('', target)],
+      [`/fr/${section}/${slug}`, localized('/fr', target)],
     ]),
   ),
 )
