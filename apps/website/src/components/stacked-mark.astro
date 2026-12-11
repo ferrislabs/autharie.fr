@@ -1,0 +1,239 @@
+---
+import { logoLayers, logoMouth, logoViewBox } from './logo-paths'
+
+/**
+ * The Autharie tile floats above the Ferriskey tile, then lifts to show what it
+ * stands on. Two isometric tiles drawn with CSS 3D; each tile is a face plus a
+ * few slabs under it for thickness.
+ *
+ * The top tile lifts while the pointer is over the parent marked
+ * [data-stack-host]. Without hover (touch screens), it lifts once the block is
+ * on screen. With reduced motion, it stays lifted and nothing moves.
+ */
+const slabs = [1, 2, 3, 4, 5, 6]
+/* One path per shape: the flippers wind against the body, so drawn as one
+   path the overlap would cancel out and leave a notch. */
+const shapes = (d: string) => d.split(/(?=M)/)
+
+const fills = { violet: '#FFFFFF', white: '#FFFFFF', lilac: '#D9D2FF', ink: '#1A1446' } as const
+---
+
+<div class="stacked-mark" data-stacked-mark aria-hidden="true">
+  <div class="sm-stack">
+    <div class="sm-tile sm-bottom">
+      {slabs.map((i) => <div class="sm-slab" style={`--i:${i}`}></div>)}
+      <div class="sm-face">
+        <div class="sm-grid"></div>
+        <div class="sm-slot"></div>
+        <div class="sm-shadow"></div>
+        <img class="sm-glyph sm-crab" src="/brand/ferriskey.svg" alt="" width="100" height="108" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="sm-tile sm-top">
+      {slabs.map((i) => <div class="sm-slab" style={`--i:${i}`}></div>)}
+      <div class="sm-face">
+        <div class="sm-grid"></div>
+        <svg class="sm-glyph sm-seal" viewBox={logoViewBox}>
+          {logoLayers.map((layer, index) =>
+            shapes(layer.d).map((d) => <path fill={index === 0 ? fills.white : fills[layer.fill]} d={d}></path>),
+          )}
+          <path d={logoMouth.d} fill="none" stroke={fills.ink} stroke-width={logoMouth.width} stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stacked-mark {
+    --tile: 150px;
+    --radius: 30px;
+    --lift-rest: 30px;
+    --lift-up: 150px;
+    position: relative;
+    width: 260px;
+    height: 330px;
+    flex: none;
+  }
+
+  .sm-stack {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    width: var(--tile);
+    height: var(--tile);
+    margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+    transform: rotateX(40deg) rotateZ(45deg);
+    transform-style: preserve-3d;
+  }
+
+  .sm-tile,
+  .sm-face,
+  .sm-slab {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  .sm-tile {
+    transform-style: preserve-3d;
+  }
+
+  .sm-slab {
+    transform: translateZ(calc(var(--i) * -4.5px));
+  }
+
+  .sm-face {
+    overflow: hidden;
+  }
+
+  /* Ferriskey: the engine, drawn as a blueprint. */
+  .sm-bottom .sm-face {
+    background: linear-gradient(135deg, #2a1f78, #1a1446 70%);
+    box-shadow: inset 0 0 0 1px rgb(217 210 255 / 0.22);
+  }
+
+  .sm-bottom .sm-slab {
+    background: color-mix(in oklch, #2a1f78, #0d0a2b calc(var(--i) * 12%));
+    box-shadow: inset 0 0 0 1px rgb(217 210 255 / 0.08);
+  }
+
+  .sm-bottom .sm-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(217 210 255 / 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(217 210 255 / 0.1) 1px, transparent 1px);
+    background-size: 15px 15px;
+    background-position: -1px -1px;
+  }
+
+  .sm-slot {
+    position: absolute;
+    inset: 14px;
+    border: 2px dashed rgb(217 210 255 / 0.55);
+    border-radius: calc(var(--radius) - 10px);
+  }
+
+  .sm-shadow {
+    position: absolute;
+    inset: 10px;
+    border-radius: var(--radius);
+    background: #05031a;
+    filter: blur(10px);
+    opacity: 0.7;
+  }
+
+  /* Autharie: the platform, in the brand violet. */
+  .sm-top {
+    transform: translateZ(var(--lift-up));
+  }
+
+  .sm-top .sm-face {
+    background:
+      radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.35), transparent 55%),
+      linear-gradient(135deg, #8b6dff, #5b3ce6 55%, #4a2fc4);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  }
+
+  .sm-top .sm-slab {
+    background: color-mix(in oklch, #4a2fc4, #1a1446 calc(var(--i) * 9%));
+  }
+
+  .sm-top .sm-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 43%, rgb(255 255 255 / 0.14) 43.4%, transparent 44.2%),
+      radial-gradient(circle at 50% 50%, transparent 30%, rgb(255 255 255 / 0.08) 30.4%, transparent 31.2%);
+  }
+
+  /* Glyphs are turned back so they read upright on the tilted face. */
+  .sm-glyph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .sm-seal {
+    width: 64%;
+    height: 64%;
+    overflow: visible;
+    filter: drop-shadow(0 3px 4px rgb(26 20 70 / 0.35));
+  }
+
+  .sm-crab {
+    width: 70%;
+    height: auto;
+  }
+
+  /* Resting: the Autharie tile sits on the Ferriskey tile. */
+  .sm-top {
+    transform: translateZ(var(--lift-rest));
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sm-shadow {
+    opacity: 0.9;
+    filter: blur(4px);
+    transition:
+      opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Lifted: on hover of the section, or on screen when there is no hover. */
+  :global([data-stack-host]:hover) .sm-top,
+  :global([data-stack-host]:focus-within) .sm-top,
+  .stacked-mark[data-lifted] .sm-top {
+    transform: translateZ(var(--lift-up));
+  }
+
+  :global([data-stack-host]:hover) .sm-shadow,
+  :global([data-stack-host]:focus-within) .sm-shadow,
+  .stacked-mark[data-lifted] .sm-shadow {
+    opacity: 0.45;
+    filter: blur(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-top {
+      transform: translateZ(var(--lift-up));
+      transition: none;
+    }
+
+    .sm-shadow {
+      opacity: 0.45;
+      filter: blur(14px);
+      transition: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .stacked-mark {
+      --tile: 124px;
+      --radius: 26px;
+      --lift-up: 124px;
+      width: 220px;
+      height: 280px;
+    }
+  }
+</style>
+
+<script>
+  const setup = () => {
+    if (window.matchMedia('(hover: hover)').matches) return
+    document.querySelectorAll<HTMLElement>('[data-stacked-mark]:not([data-watched])').forEach((el) => {
+      el.setAttribute('data-watched', '')
+      const observer = new IntersectionObserver(
+        ([entry]) => el.toggleAttribute('data-lifted', entry.isIntersecting),
+        { threshold: 0.6 },
+      )
+      observer.observe(el)
+    })
+  }
+
+  setup()
+  document.addEventListener('astro:page-load', setup)
+</script>
